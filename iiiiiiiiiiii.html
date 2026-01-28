@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartLink Pro - Ultimate Love App 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab, #ff6b9d, #c44569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Gradient Animation */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating Hearts & Particles */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart,
+        .star,
+        .rose {
+            position: absolute;
+            animation: floatUp 8s linear infinite;
+            font-size: 18px;
+        }
+
+        .heart {
+            color: #ff6b9d;
+        }
+
+        .star {
+            color: #ffd700;
+            animation-delay: -2s;
+        }
+
+        .rose {
+            color: #ff1493;
+            animation-delay: -4s;
+            font-size: 22px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(720deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkleAnim 2s infinite;
+        }
+
+        @keyframes sparkleAnim {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* App Container */
+        .app {
+            max-width: 420px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding: 15px;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Premium Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 35px;
+            margin: 25px 10px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        /* Premium Typography */
+        .title-hero {
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+            }
+
+            to {
+                text-shadow: 0 0 25px rgba(255, 107, 157, 0.9), 0 0 35px rgba(255, 107, 157, 0.6);
+            }
+        }
+
+        h2 {
+            color: #2d3436;
+            font-size: 1.7em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Premium Buttons */
+        .btn-premium {
+            display: block;
+            width: 100%;
+            padding: 18px 25px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.15em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium-primary {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-premium-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-premium-secondary {
+            background: rgba(255, 255, 255, 0.3);
+            color: #2d3436;
+            backdrop-filter: blur(15px);
+        }
+
+        /* Input Fields Premium */
+        .input-premium {
+            width: 100%;
+            padding: 20px 25px;
+            border: 2px solid rgba(255, 107, 157, 0.3);
+            border-radius: 30px;
+            font-size: 1.1em;
+            transition: all 0.4s;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 15px 0;
+        }
+
+        .input-premium:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* Profile Cards Premium */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .profile-pic {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s;
+        }
+
+        .profile-card:hover .profile-pic {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        /* Chat System */
+        .chat-container {
+            height: 350px;
+            overflow-y: auto;
+            border-radius: 25px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            box-shadow: inset 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            margin: 18px 0;
+            display: flex;
+            animation: messageSlide 0.5s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.you {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            max-width: 75%;
+            padding: 15px 22px;
+            border-radius: 25px;
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .bubble.you {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+        }
+
+        .bubble.me {
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            color: #333;
+        }
+
+        /* Kiss Counter Premium */
+        .kiss-area {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            border-radius: 30px;
+            margin: 25px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .kiss-area:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.4);
+        }
+
+        .kiss-count {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #c44569, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 20px rgba(255, 107, 157, 0.5);
+        }
+
+        /* Photo Upload & Display */
+        .photo-upload {
+            position: relative;
+            display: inline-block;
+            margin: 25px auto;
+        }
+
+        .photo-frame {
+            width: 220px;
+            height: 220px;
+            border: 8px solid;
+            border-image: linear-gradient(45deg, #ff6b9d, #c44569) 1;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin: 0 auto 20px;
+            transition: all 0.4s;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Love Confession Premium */
+        .love-letter {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::after {
+            content: '💌';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        .love-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .signature {
+            font-size: 1.4rem;
+            color: #c44569;
+            font-weight: 600;
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        /* Memories Grid */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Music Player */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        /* Music Controls */
+        .music-controls {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .music-controls.active {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .song-list {
+            margin-bottom: 15px;
+        }
+
+        .song-item {
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 15px;
+            margin: 5px 0;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .song-item:hover,
+        .song-item.active {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #c44569);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app {
+                padding: 10px;
+            }
+
+            .glass-card {
+                margin: 15px 10px;
+                padding: 30px 20px;
+            }
+
+            .title-hero {
+                font-size: 2rem !important;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-card {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .heartbeat {
+            animation: heartbeat 1.8s infinite;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+    <!-- Music Controls -->
+    <div class="music-controls" id="musicControls">
+        <div class="song-list">
+            <div class="song-item active" onclick="playSong(0)">💖 Tera Ban Jaunga</div>
+            <div class="song-item" onclick="playSong(1)">🌹 Dil Diyan Gallan</div>
+            <div class="song-item" onclick="playSong(2)">💕 Raabta</div>
+        </div>
+        <button class="btn-premium btn-premium-secondary" onclick="toggleMusic()"
+            style="font-size: 0.9rem; padding: 12px;">Close 🎵</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="app">
+        <!-- Page 1: Custom Name Input -->
+        <div id="nameInputPage" class="page active">
+            <div class="glass-card">
+                <h1 class="title-hero">💖 HeartLink Pro</h1>
+                <p style="color: rgba(255,255,255,0.95); text-align: center; font-size: 1.1rem; margin-bottom: 25px;">
+                    Apna naam likho, main tumhare liye ek personal love app bana dunga ✨</p>
+                <div class="input-wrapper">
+                    <input type="text" id="customName" class="input-premium"
+                        placeholder="Enter your name... (Priya, Anjali, etc.)" maxlength="20">
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7); text-align: center; margin-top: 8px;">
+                        Example: Priya, Anjali, Riya, etc.</p>
+                </div>
+                <button class="btn-premium btn-premium-primary" onclick="setNameAndContinue()">
+                    Continue as <span id="namePreview">Princess</span> 💕
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 2: Photo Upload (FIXED) -->
+        <div id="photoPage" class="page">
+            <div class="glass-card">
+                <h1 class="title-hero">📸 Your Photo</h1>
+                <p style="color: rgba(255,255,255,0.95); text-align: center; font-size: 1.1rem;" id="photoSubtitle">Ab
+                    apni beautiful photo add karo <span id="photoName">Princess</span> 💖</p>
+                <div class="photo-upload">
+                    <label for="photoInput" class="photo-frame" id="photoFramePreview"
+                        onclick="document.getElementById('photoInput').click()">📷</label>
+                    <input type="file" id="photoInput" class="file-input" accept="image/*"
+                        onchange="previewPhoto(this)">
+                </div>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; text-align: center; margin-top: 15px;">Tap
+                    photo frame to select from gallery</p>
+                <button class="btn-premium btn-premium-primary" onclick="nextPage('welcome')">Continue 💕</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Welcome -->
+        <div id="welcome" class="page">
+            <div class="glass-card">
+                <h1 class="title-hero">💖 HeartLink Pro</h1>
+                <p style="color: rgba(255,255,255,0.95); text-align: center; font-size: 1.1rem;" id="welcomeText">
+                    Princess ke liye special Valentine's gift ✨</p>
+                <div style="text-align: center; margin: 25px 0;">
+                    <div class="photo-frame" id="welcomePhotoFrame"
+                        style="width: 180px; height: 180px; font-size: 4rem;">💕</div>
+                </div>
+                <button class="btn-premium btn-premium-primary" onclick="nextPage('profile')">Enter Love World
+                    🌟</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Profile Selection -->
+        <div id="profile" class="page">
+            <div class="glass-card">
+                <h2>Choose Your Heart</h2>
+                <div class="profile-grid">
+                    <div class="profile-card shake" onclick="selectProfile('Princess')">
+                        <div class="profile-pic">👩‍❤️‍💋‍👨</div>
+                        <div id="princessName">Princess</div>
+                    </div>
+                    <div class="profile-card shake" onclick="selectProfile('Queen')">
+                        <div class="profile-pic">👑</div>
+                        <div>Queen</div>
+                    </div>
+                    <div class="profile-card shake" onclick="selectProfile('Angel')">
+                        <div class="profile-pic">😇</div>
+                        <div>Angel</div>
+                    </div>
+                </div>
+                <button class="btn-premium btn-premium-primary" onclick="nextPage('chat')">Chat with Divyansh
+                    💬</button>
+            </div>
+        </div>
+
+        <!-- Page 5: Love Chat -->
+        <div id="chat" class="page">
+            <div class="glass-card">
+                <h2 class="heartbeat">💕 Love Chat</h2>
+                <div class="chat-container" id="chatMessages"></div>
+                <button class="btn-premium btn-premium-primary" onclick="nextPage('kiss')">Kiss Counter 😘</button>
+            </div>
+        </div>
+
+        <!-- Page 6: Kiss Counter (PHOTO YAHAN!) -->
+        <div id="kiss" class="page">
+            <div class="glass-card">
+                <h2>😘 <span id="kissTitle">Princess</span> Kiss Counter</h2>
+                <div class="kiss-area" onclick="addKiss()">
+                    <div class="kiss-count" id="kissCount">0</div>
+                    <div style="font-size: 1.4rem; color: #c44569; margin-top: 15px; font-weight: 600;">Tap for Kiss!
+                        💋💕</div>
+                </div>
+                <div class="photo-frame" id="mainPhotoFrame">📸</div>
+                <div style="margin: 25px 0; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 20px;">
+                    <p style="color: rgba(255,255,255,0.95); font-size: 1.1rem;">Total Kisses: <span id="totalKisses"
+                            style="color: #ff6b9d; font-weight: 700; font-size: 1.3rem;">0</span></p>
+                </div>
+                <button class="btn-premium btn-premium-primary" onclick="nextPage('confession')">My Special Message
+                    💌</button>
+            </div>
+        </div>
+
+        <!-- Page 7: Love Confession -->
+        <div id="confession" class="page">
+            <div class="glass-card">
+                <h2 class="heartbeat">💝 Love Confession</h2>
+                <div class="love-letter">
+                    <div class="love-text" id="confessionText">
+                        Princess, tu meri zindagi ka sabse khoobsurat sapna hai. 💕<br>
+                        Har pal tere saath Valentine's Day jaisa lagta hai. 🌹<br>
+                        I love you more than words can say! 💖💖💖
+                    </div>
+                    <div style="font-size: 4rem; text-align: center; margin: 30px 0;">💍</div>
+                    <div class="signature" id="signature">
+                        Forever yours,<br>Divyansh ❤️
+                    </div>
+                </div>
+                <button class="btn-premium btn-premium-primary" onclick="nextPage('memories')">Our Memories 📸</button>
+            </div>
+        </div>
+
+        <!-- Page 8: Memories -->
+        <div id="memories" class="page">
+            <div class="glass-card">
+                <h2>💫 Our Beautiful Memories</h2>
+                <div class="memories-grid">
+                    <div class="memory-card">
+                        <span class="memory-icon">☀️</span>
+                        <div>First Meet Junnardeo</div>
+                    </div>
+                    <div class="memory-card">
+                        <span class="memory-icon">🍿</span>
+                        <div>Anime Nights Together</div>
+                    </div>
+                    <div class="memory-card">
+                        <span class="memory-icon">💪</span>
+                        <div>Gym Dates 💕</div>
+                    </div>
+                    <div class="memory-card">
+                        <span class="memory-icon">🌙</span>
+                        <div>Midnight Calls</div>
+                    </div>
+                    <div class="memory-card">
+                        <span class="memory-icon">🎁</span>
+                        <div>Surprise Gifts</div>
+                    </div>
+                    <div class="memory-card">
+                        <span class="memory-icon">🤞</span>
+                        <div>Forever Promise</div>
+                    </div>
+                </div>
+                <button class="btn-premium btn-premium-primary" onclick="restartApp()">🔄 Replay Love Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentPage = 'nameInputPage';
+        let customName = 'Princess';
+        let kissCount = 0;
+        let totalKisses = 0;
+        let selectedPhoto = null;
+        let musicPlaying = false;
+        let currentSongIndex = 0;
+        const pages = ['nameInputPage', 'photoPage', 'welcome', 'profile', 'chat', 'kiss', 'confession', 'memories'];
+        let currentPageIndex = 0;
+
+        // Romantic Songs Array
+        const romanticSongs = [
+            'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav', // Tera Ban Jaunga vibe
+            'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav', // Dil Diyan Gallan vibe  
+            'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav'  // Raabta vibe
+        ];
+
+        let audio = null;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function () {
+            createParticles();
+            initializeChat();
+            updateProgressBar();
+            document.getElementById('customName').focus();
+        });
+
+
+
+        function createParticle(emoji) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.innerHTML = emoji;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            particle.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.getElementById('particles').appendChild(particle);
+
+            setTimeout(() => particle.remove(), 10000);
+        }
+
+        // FIXED Photo Upload System
+        function previewPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    selectedPhoto = e.target.result;
+                    // Update all photo frames
+                    const frames = ['photoFramePreview', 'welcomePhotoFrame', 'mainPhotoFrame'];
+                    frames.forEach(frameId => {
+                        const frame = document.getElementById(frameId);
+                        if (frame) {
+                            frame.innerHTML = `<img src="${selectedPhoto}" alt="Your Photo">`;
+                        }
+                    });
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Custom Name System
+        function setNameAndContinue() {
+            customName = document.getElementById('customName').value.trim() || 'Princess';
+            if (customName.length > 20) customName = customName.substring(0, 20);
+
+            updateAllNames();
+            nextPage('photoPage');
+        }
+
+        function updateAllNames() {
+            const elements = [
+                'namePreview', 'photoName', 'princessName', 'kissTitle', 'welcomeText'
+            ];
+
+            elements.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = customName;
+            });
+
+            document.getElementById('photoSubtitle').innerHTML = `Ab apni beautiful photo add karo <span id="photoName">${customName}</span> 💖`;
+            document.getElementById('welcomeText').innerHTML = `${customName} ke liye special Valentine's gift ✨`;
+
+            document.getElementById('confessionText').innerHTML =
+                `${customName}, tu meri zindagi ka sabse khoobsurat sapna hai. 💕<br>` +
+                `Har pal tere saath Valentine's Day jaisa lagta hai. 🌹<br>` +
+                `I love you more than words can say! 💖💖💖`;
+        }
+
+        // Navigation System
+        function nextPage(pageId) {
+            document.getElementById(currentPage).classList.remove('active');
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pageId;
+
+            currentPageIndex = pages.indexOf(pageId);
+            updateProgressBar();
+
+            // Page-specific animations
+            if (pageId === 'chat') {
+                scrollChatToBottom();
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentPageIndex + 1) / pages.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Profile Selection
+        function selectProfile(type) {
+            document.querySelectorAll('.profile-card').forEach(card => {
+                card.style.transform = 'scale(0.95)';
+                card.classList.remove('shake');
+            });
+
+            setTimeout(() => {
+                document.querySelectorAll('.profile-card').forEach(card => {
+                    card.style.transform = 'scale(1)';
+                });
+            }, 200);
+        }
+
+        // Advanced Chat System
+        function initializeChat() {
+            const messages = [
+                { sender: 'me', text: `Hi ${customName}! Happy Valentine's Day! 💖` },
+                { sender: 'you', text: 'Hi Divyansh! 😍 Tumne yaad kiya!' },
+                { sender: 'me', text: 'Kaise bhul sakta hun? Tu toh meri favorite hai! 💕' },
+                { sender: 'you', text: 'Aww! Itna pyara app banaya tune mere liye! 🥰' },
+                { sender: 'me', text: 'Bas tujhe khush dekhne ke liye kuch bhi! ❤️' }
+            ];
+
+            const container = document.getElementById('chatMessages');
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    addChatMessage(msg.sender, msg.text);
+                }, index * 800);
+            });
+        }
+
+        function addChatMessage(sender, text) {
+            const container = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            messageDiv.innerHTML = `
+        <div class="bubble ${sender}">
+          ${text}
+        </div>
+      `;
+
+            container.appendChild(messageDiv);
+            scrollChatToBottom();
+        }
+
+        function scrollChatToBottom() {
+            const container = document.getElementById('chatMessages');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Premium Kiss Counter
+        function addKiss() {
+            kissCount++;
+            totalKisses++;
+
+            document.getElementById('kissCount').textContent = kissCount;
+            document.getElementById('totalKisses').textContent = totalKisses;
+
+            // Shake animation
+            document.querySelector('.kiss-area').classList.add('shake');
+            setTimeout(() => {
+                document.querySelector('.kiss-area').classList.remove('shake');
+            }, 500);
+
+            // Heart explosion
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createParticle('💖'), i * 100);
+            }
+
+            // Photo effect
+            const photoFrame = document.getElementById('mainPhotoFrame');
+            photoFrame.style.transform = 'scale(1.2) rotate(5deg)';
+            setTimeout(() => {
+                photoFrame.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        // ENHANCED Music Player with 3 Songs
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            const button = document.getElementById('musicToggle');
+            const controls = document.getElementById('musicControls');
+
+            if (musicPlaying) {
+                button.innerHTML = '🔇';
+                button.style.background = 'linear-gradient(45deg, #666, #999)';
+                controls.classList.add('active');
+                playSong(currentSongIndex);
+            } else {
+                button.innerHTML = '🎵';
+                button.style.background = 'linear-gradient(45deg, #ff6b9d, #c44569)';
+                controls.classList.remove('active');
+                if (audio) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+            }
+        }
+
+        function playSong(songIndex) {
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+
+            currentSongIndex = songIndex;
+
+            // Update active song
+            document.querySelectorAll('.song-item').forEach((item, index) => {
+                item.classList.toggle('active', index === songIndex);
+            });
+
+            // Create new audio
+            audio = new Audio(romanticSongs[songIndex]);
+            audio.loop = true;
+            audio.volume = 0.3;
+            audio.play().catch(e => {
+                console.log('Autoplay blocked:', e);
+            });
+        }
+
+        // Close music controls when clicking outside
+        document.addEventListener('click', function (e) {
+            const controls = document.getElementById('musicControls');
+            const toggle = document.getElementById('musicToggle');
+            if (!controls.contains(e.target) && !toggle.contains(e.target) && musicPlaying) {
+                toggleMusic();
+            }
+        });
+
+        // Restart App
+        function restartApp() {
+            currentPage = 'nameInputPage';
+            customName = 'Princess';
+            kissCount = 0;
+            totalKisses = 0;
+            selectedPhoto = null;
+            document.getElementById('customName').value = '';
+            document.getElementById('photoInput').value = '';
+
+            // Reset all frames
+            const defaultFrames = {
+                'photoFramePreview': '📷',
+                'welcomePhotoFrame': '💕',
+                'mainPhotoFrame': '📸'
+            };
+
+            Object.entries(defaultFrames).forEach(([id, content]) => {
+                const frame = document.getElementById(id);
+                if (frame) frame.innerHTML = content;
+            });
+
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('nameInputPage').classList.add('active');
+            currentPageIndex = 0;
+            updateProgressBar();
+        }
+
+
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && document.getElementById('customName') === document.activeElement) {
+                setNameAndContinue();
+            }
+        });
+
+        // Prevent zoom on iOS
+        document.addEventListener('touchstart', function (event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+
+</html>
